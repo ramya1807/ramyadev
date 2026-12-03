@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Employee Knowledge Base Chat project by Ramya Sriram" />
+    <title>Employee Knowledge Base Chat · Ramya Sriram</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body class="project-page">
+    <div class="page-noise"></div>
+    <header class="project-nav wrap"><a class="brand" href="../index.html">Ramya Sriram</a><a class="back-link" href="../index.html#work">← All projects</a></header>
+    <main>
+      <section class="project-hero wrap"><p class="project-kicker">02 · RAG · Vector Embeddings</p><h1>Employee Knowledge Base <em>Chat.</em></h1><p class="project-summary">A question-answering application that retrieves relevant knowledge-base passages and returns answers with source citations.</p></section>
+      <section class="project-body wrap"><aside class="project-meta"><div>Focus<strong>Grounded employee self-service</strong></div><div>Stack<strong>Python · Oracle Database · OCI Generative AI</strong></div><div>Retrieval<strong>384-dimensional vector embeddings</strong></div></aside><article class="project-content"><h2>Answers grounded in internal knowledge</h2><p>Employees can ask a question in a simple chat interface and receive an answer alongside its supporting source passages. The available topics are drawn directly from the knowledge base, which includes articles across Human Resources, IT Support, and Finance.</p><div class="project-flow"><span>Employee question</span>↓<span>DOC_MODEL creates a 384-dimensional embedding</span>↓<span>Vector search retrieves relevant passages</span>↓<span>Generative AI answers with citations</span></div><h2>Retrieval-augmented generation</h2><p>The application uses the existing articles and vector embeddings in Oracle Database's <code>VECTOR_DEMO</code> schema. It converts the question to an embedding using <code>DOC_MODEL</code>, searches stored embeddings for the most relevant passages, then supplies that context and the original question to the configured AI model.</p><p>Each response can expose its supporting passage through a “View source” interaction, giving the user a clear connection between an answer and the material that informed it.</p><h2>Designed for practical exploration</h2><p>The interface keeps the interaction focused: a question box, send control, chat clearing, topic discovery, and cited answers. Conversations live in browser memory and clear on reload.</p><div class="project-note"><p>Database credentials and the connection wallet remain server-side and are excluded from source control.</p></div></article></section>
+    </main>
+  </body>
+</html>

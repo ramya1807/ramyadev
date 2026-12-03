@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Patient Lens project by Ramya Sriram" />
+    <title>Patient Lens · Ramya Sriram</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body class="project-page">
+    <div class="page-noise"></div>
+    <header class="project-nav wrap"><a class="brand" href="../index.html">Ramya Sriram</a><a class="back-link" href="../index.html#work">← All projects</a></header>
+    <main>
+      <section class="project-hero wrap"><p class="project-kicker">04 · Healthcare AI · RAG</p><h1>Patient <em>Lens.</em></h1><p class="project-summary">A synthetic-patient RAG demo for exploring fictional hospital records and grounding medication questions in current public sources.</p></section>
+      <section class="project-body wrap"><aside class="project-meta"><div>Focus<strong>Synthetic patient data exploration</strong></div><div>Stack<strong>Python · Gemini · Google Search grounding</strong></div><div>Data<strong>100 fictional patient records</strong></div></aside><article class="project-content"><h2>Explore a unified patient view</h2><p>Patient Lens combines fictional clinical records with hospital, finance, and insurance data into one searchable directory. Users can filter by ID, name, diagnosis, medicine, or QA state, then ask questions about an individual patient or groups of patients.</p><figure class="project-shot"><img src="images/patient-lens-tables.png" alt="Patient Lens unified patient directory with filters and a summarized patient table" /><figcaption>One summarized, filterable directory combines clinical, hospital, finance, and insurance records.</figcaption></figure><div class="project-flow"><span>Synthetic clinical and finance workbooks</span>↓<span>Python joins records by Patient ID</span>↓<span>Relevant factual fields inform Gemini</span>↓<span>Grounded answer and source links</span></div><h2>Grounded RAG workflow</h2><p>For medication and dosage questions, the application selects relevant synthetic records and provides Gemini with factual patient fields. Google Search grounding can then compare recorded medicine and dosage against current public references, and returned grounding links are displayed with the response.</p><figure class="project-shot"><img src="images/patient-lens-chatbot.png" alt="Patient Lens chatbot displaying a grounded answer with source links" /><figcaption>The patient assistant uses retrieved synthetic records and Google Search grounding to support cited answers.</figcaption></figure><p>Eight deliberately incorrect clinical rows serve as known QA test cases, allowing the demo to test whether the workflow can identify potential medication, diagnosis, or dosage mismatches.</p><h2>Safety by design</h2><div class="project-note"><p>Every patient, diagnosis, invoice, and insurance record in the demo is fictional. Medication checks are informational demo output, not medical advice, and the project must not be used for real clinical decisions or real patient data.</p></div></article></section>
+    </main>
+  </body>
+</html>
