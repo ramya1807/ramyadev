@@ -15,7 +15,103 @@
     <header class="project-nav wrap"><a class="brand" href="../index.html">Ramya Sriram</a><a class="back-link" href="../index.html#work">← All projects</a></header>
     <main>
       <section class="project-hero wrap"><p class="project-kicker">04 · Healthcare AI · RAG</p><h1>Patient <em>Lens.</em></h1><p class="project-summary">A synthetic-patient RAG demo for exploring fictional hospital records and grounding medication questions in current public sources.</p></section>
-      <section class="project-body wrap"><aside class="project-meta"><div>Focus<strong>Synthetic patient data exploration</strong></div><div>Stack<strong>Python · Gemini · Google Search grounding</strong></div><div>Data<strong>100 fictional patient records</strong></div></aside><article class="project-content"><h2>Explore a unified patient view</h2><p>Patient Lens combines fictional clinical records with hospital, finance, and insurance data into one searchable directory. Users can filter by ID, name, diagnosis, medicine, or QA state, then ask questions about an individual patient or groups of patients.</p><figure class="project-shot"><img src="images/patient-lens-tables.png" alt="Patient Lens unified patient directory with filters and a summarized patient table" /><figcaption>One summarized, filterable directory combines clinical, hospital, finance, and insurance records.</figcaption></figure><div class="project-flow"><span>Synthetic clinical and finance workbooks</span>↓<span>Python joins records by Patient ID</span>↓<span>Relevant factual fields inform Gemini</span>↓<span>Grounded answer and source links</span></div><h2>Grounded RAG workflow</h2><p>For medication and dosage questions, the application selects relevant synthetic records and provides Gemini with factual patient fields. Google Search grounding can then compare recorded medicine and dosage against current public references, and returned grounding links are displayed with the response.</p><figure class="project-shot"><img src="images/patient-lens-chatbot.png" alt="Patient Lens chatbot displaying a grounded answer with source links" /><figcaption>The patient assistant uses retrieved synthetic records and Google Search grounding to support cited answers.</figcaption></figure><p>Eight deliberately incorrect clinical rows serve as known QA test cases, allowing the demo to test whether the workflow can identify potential medication, diagnosis, or dosage mismatches.</p><h2>Safety by design</h2><div class="project-note"><p>Every patient, diagnosis, invoice, and insurance record in the demo is fictional. Medication checks are informational demo output, not medical advice, and the project must not be used for real clinical decisions or real patient data.</p></div></article></section>
+      <section class="project-body wrap">
+        <aside class="project-meta">
+          <div>Focus<strong>Synthetic patient data exploration</strong></div>
+          <div>Stack<strong>Python · Codex · LangChain</strong></div>
+          <div>Data<strong>100 fictional patient records</strong></div></aside>
+          <article class="project-content"><h2>Purpose</h2><p>Patient Lens is a web demo for exploring 100 synthetic patient records and reviewing whether a recorded medicine and dosage match a selected drug label. It demonstrates how a conversational assistant can retrieve data from two Excel workbooks, explain a medication discrepancy, and link to the evidence behind the comparison.</p>
+            <h2>Patient Directory</h2><p>Combines both workbooks into one searchable view. Users can filter by medication review status, open a full patient record, and start a medication review from that record.</p>
+            <figure class="project-shot"><img src="images/patient-lens-tables.png" /><figcaption>One summarized, filterable directory combines clinical, hospital, finance, and insurance records.</figcaption>
+            </figure>
+            <h2>Patient Assistant</h2><p>A RAG chatbot that answers questions about diagnoses, medicines, dosages, hospital stays, billing, and insurance. It accepts a patient ID or full name and remembers the current patient for follow-up questions. The medication review uses four bundled summaries of adult product labels from DailyMed. The app retrieves those summaries locally and links to the original labels. A label match applies to the recorded fields and selected product only. The demo is intended for synthetic records and does not support clinical decisions. (https://dailymed.nlm.nih.gov/)</p>
+            <figure class="project-shot"><img src="images/patient-lens-chatbot.png"/><figcaption>The patient assistant uses retrieved synthetic records and official reviews to support cited answers.</figcaption></figure>
+            <p>The sample data includes four intentional medicine mismatches and four dosage discrepancies, allowing the demo to test whether the workflow can identify potential medication, diagnosis, or dosage mismatches.</p>
+            
+            <h2>Steps Taken</h2>
+            <ol>
+              <li>
+                Generated 100 synthetic patient charts with IDs <code>001</code>
+                through <code>100</code>. The clinical workbook contains patient ID,
+                name, gender, age, diagnosis, medicine given, and dosage.
+                
+              </li>
+              <li>
+                Generated a second workbook with the same IDs, hospital days,
+                total charges, insurance provider and plan, insurance payments,
+                and patient balances. The second workbook was shuffled so the join
+                depends on patient ID.
+              </li>
+              <li>
+                Loaded both workbooks at startup, validated the columns and patient
+                IDs, and joined the rows. Both features read from the resulting records.
+              </li>
+              <li>
+                Built a LangChain pipeline that locates the patient, retrieves the
+                relevant label by diagnosis or ingredient, and returns a rule-based
+                medicine and dosage comparison with source links.
+              </li>
+              <li>
+                Connected the optional explanation step to Oracle Cloud Infrastructure
+                Generative AI using the existing server-side configuration. The model
+                receives the comparison status, diagnosis, and recorded ingredient.
+                The comparison and sources remain available if the provider is unavailable.
+              </li>
+              <li>
+                Built the chat, patient directory, record detail view, and Excel
+                downloads with Flask and a plain HTML, CSS, and JavaScript frontend.
+                Started the app with Gunicorn on port <code>3000</code>.
+              </li>
+            </ol>
+
+            <h2>Packages Used</h2>
+            <table>
+              <thead>
+                <tr>
+                  <th>Package</th>
+                  <th>Version</th>
+                  <th>Role</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>Flask</code></td>
+                  <td>3.1.3</td>
+                  <td>Serves the UI, JSON API, and Excel downloads.</td>
+                </tr>
+                <tr>
+                  <td><code>gunicorn</code></td>
+                  <td>23.0.0</td>
+                  <td>Runs the Flask application on port <code>3000</code>.</td>
+                </tr>
+                <tr>
+                  <td><code>openpyxl</code></td>
+                  <td>3.1.5</td>
+                  <td>Generates, formats, and reads the <code>.xlsx</code> workbooks.</td>
+                </tr>
+                <tr>
+                  <td><code>python-dotenv</code></td>
+                  <td>1.2.1</td>
+                  <td>Loads the server-side AI settings from a private <code>.env</code> file.</td>
+                </tr>
+                <tr>
+                  <td><code>requests</code></td>
+                  <td>2.32.5</td>
+                  <td>Calls the OCI Generative AI chat endpoint.</td>
+                </tr>
+                <tr>
+                  <td><code>langchain-core</code></td>
+                  <td>0.3.86</td>
+                  <td>Provides documents, runnable pipelines, prompt templates, and output parsing.</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <p>
+              The app runs on Python 3.9 or newer. The frontend uses browser-native
+              HTML, CSS, and JavaScript without frontend packages.
+            </p>
+            </div></article></section>
     </main>
   </body>
 </html>
